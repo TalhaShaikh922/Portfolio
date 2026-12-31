@@ -172,7 +172,7 @@ export const ChatBot = ({ isOpen, onClose }: ChatBotProps) => {
 
   return (
     <div
-      className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 w-[calc(100vw-2rem)] sm:w-[390px]"
+      className="fixed bottom-20 right-4 sm:bottom-8 sm:right-8 z-50 w-[calc(100vw-2rem)] sm:w-[390px]"
       role="dialog"
       aria-label="Talha's AI Portfolio Assistant"
       style={{ animation: "scale-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards" }}

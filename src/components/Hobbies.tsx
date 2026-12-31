@@ -1,43 +1,44 @@
 import { useInView } from "react-intersection-observer";
+import { Code2, Palette, BookOpen, Cpu, Rocket, Users } from "lucide-react";
 
 const hobbies = [
   {
-    emoji: "⌨️",
+    icon: Code2,
     title: "Coding & Development",
     description: "Building interactive websites and experimenting with new technologies.",
     accent: "rgba(103,232,249,0.08)",
     accentBorder: "rgba(103,232,249,0.15)",
   },
   {
-    emoji: "✏️",
+    icon: Palette,
     title: "UI/UX Design",
     description: "Designing interfaces and logos, including brand identity for NeuronYX Club.",
     accent: "rgba(196,181,253,0.08)",
     accentBorder: "rgba(196,181,253,0.15)",
   },
   {
-    emoji: "📖",
+    icon: BookOpen,
     title: "Islamic Studies",
     description: "Learning Al-Qur'ān meanings and exploring Islamic knowledge.",
     accent: "rgba(134,239,172,0.07)",
     accentBorder: "rgba(134,239,172,0.12)",
   },
   {
-    emoji: "🧠",
+    icon: Cpu,
     title: "AI Experiments",
     description: "Exploring and prototyping ML/AI applications in my free time.",
     accent: "rgba(103,232,249,0.08)",
     accentBorder: "rgba(103,232,249,0.15)",
   },
   {
-    emoji: "🚀",
+    icon: Rocket,
     title: "Startup Ideas",
     description: "Ideating and planning future tech ventures and product concepts.",
     accent: "rgba(196,181,253,0.08)",
     accentBorder: "rgba(196,181,253,0.15)",
   },
   {
-    emoji: "🤝",
+    icon: Users,
     title: "Community Work",
     description: "Participating in tech workshops and supporting peers in learning.",
     accent: "rgba(134,239,172,0.07)",
@@ -89,10 +90,10 @@ export const Hobbies = () => {
                 }}
               >
                 <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 text-lg transition-transform duration-300 group-hover:scale-110"
+                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
                   style={{ background: hobby.accent, border: `1px solid ${hobby.accentBorder}` }}
                 >
-                  {hobby.emoji}
+                  <hobby.icon className="w-4 h-4 text-white/80" />
                 </div>
                 <h3 className="text-sm font-semibold text-white mb-2">{hobby.title}</h3>
                 <p className="text-xs leading-relaxed" style={{ color: '#8E8E8E' }}>{hobby.description}</p>

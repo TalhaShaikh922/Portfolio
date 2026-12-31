@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Home, User, Code2, FolderKanban, MoreHorizontal } from "lucide-react";
 
 /* ─── SVG icon components (no external dep needed) ─── */
 const GitHubIcon = () => (
@@ -64,6 +64,7 @@ const MagneticButton = ({
 export const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
@@ -118,6 +119,7 @@ export const Navigation = () => {
   const isActive = (id: string) => activeSection === id;
 
   return (
+    <>
     <header className="navbar-host">
       {/* ── MAIN PILL ── */}
       <nav
@@ -287,5 +289,86 @@ export const Navigation = () => {
         </div>
       </nav>
     </header>
+
+    {/* Mobile Floating Glass Navigation Dock */}
+    <nav
+      aria-label="Mobile bottom navigation"
+      className="md:hidden fixed bottom-3 left-3 right-3 z-40 mx-auto max-w-md"
+      style={{ marginBottom: "env(safe-area-inset-bottom)" }}
+    >
+      {isMoreOpen && (
+        <div
+          className="mb-2.5 p-3 rounded-2xl border border-white/[0.12] bg-[#0B0B0F]/90 backdrop-blur-2xl grid grid-cols-3 gap-2"
+          style={{ boxShadow: "0 16px 48px rgba(0,0,0,0.8)" }}
+        >
+          {[
+            { name: "Experience", href: "#experience" },
+            { name: "Leadership", href: "#leadership" },
+            { name: "Research", href: "#research" },
+            { name: "Publications", href: "#publications" },
+            { name: "Education", href: "#education" },
+            { name: "Contact", href: "#contact" },
+          ].map((item) => (
+            <button
+              key={item.name}
+              onClick={() => {
+                setIsMoreOpen(false);
+                const el = document.querySelector(item.href);
+                el?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="min-h-[44px] px-2 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white active:scale-95 hover:bg-white/[0.06] border border-white/[0.07] transition-all"
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div
+        className="flex items-center justify-around px-2 py-1.5 rounded-full border border-white/[0.14] bg-[#0B0B0F]/75 backdrop-blur-2xl"
+        style={{
+          boxShadow: "0 12px 40px rgba(0,0,0,0.75), 0 0 20px rgba(103,232,249,0.06)",
+        }}
+      >
+        {[
+          { name: "Home", href: "#home", id: "home", icon: Home },
+          { name: "About", href: "#about", id: "about", icon: User },
+          { name: "Skills", href: "#skills", id: "skills", icon: Code2 },
+          { name: "Projects", href: "#projects", id: "projects", icon: FolderKanban },
+        ].map((item) => {
+          const Icon = item.icon;
+          const active = activeSection === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => {
+                setIsMoreOpen(false);
+                const el = document.querySelector(item.href);
+                el?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className={`min-w-[44px] min-h-[44px] flex flex-col items-center justify-center gap-0.5 px-2.5 rounded-full active:scale-95 transition-all ${
+                active ? "text-cyan-300 bg-cyan-400/10" : "text-white/60 hover:text-white"
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span className="text-[10px] font-medium">{item.name}</span>
+            </button>
+          );
+        })}
+
+        <button
+          onClick={() => setIsMoreOpen((v) => !v)}
+          aria-expanded={isMoreOpen}
+          aria-label="More sections"
+          className={`min-w-[44px] min-h-[44px] flex flex-col items-center justify-center gap-0.5 px-2.5 rounded-full active:scale-95 transition-all ${
+            isMoreOpen ? "text-cyan-300 bg-cyan-400/10" : "text-white/60 hover:text-white"
+          }`}
+        >
+          <MoreHorizontal className="w-4 h-4" />
+          <span className="text-[10px] font-medium">More</span>
+        </button>
+      </div>
+    </nav>
+    </>
   );
 };

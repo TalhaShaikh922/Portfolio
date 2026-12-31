@@ -21,7 +21,7 @@ const Index = () => {
       {showIntro && <OpeningIntro onComplete={() => setShowIntro(false)} />}
       <AnimatedBackground />
       <Navigation />
-      <main>
+      <main className="pb-20 md:pb-0">
         <div id="home">
           <Hero />
         </div>

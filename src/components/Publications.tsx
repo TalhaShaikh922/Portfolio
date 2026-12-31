@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { useInView } from "react-intersection-observer";
-import { BookOpen, FileText, Award } from "lucide-react";
+import { BookOpen, FileText, Award, ChevronDown, ChevronUp } from "lucide-react";
 
 export const Publications = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+  const [researchExpanded, setResearchExpanded] = useState(false);
 
   const researchProject = {
     title: "GIS-Based Green Space Optimization",
@@ -71,12 +73,12 @@ export const Publications = () => {
           <div className="section-divider mt-4" />
         </div>
 
-        {/* Research Project (separate from publication & software projects) */}
-        <div className={`mb-12 transition-all duration-700 delay-150 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+        {/* Research Project (compact with View Details) */}
+        <div id="research" className={`mb-12 scroll-mt-24 transition-all duration-700 delay-150 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <p className="text-xs font-semibold mb-5 uppercase tracking-widest" style={{ color: '#8E8E8E' }}>Research Project</p>
           <div className="max-w-4xl">
-            <div className="card-premium p-7">
-              <div className="flex items-start gap-5">
+            <div className="card-premium p-6 md:p-7">
+              <div className="flex items-start gap-4 md:gap-5">
                 <div
                   className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
                   style={{ background: 'rgba(103,232,249,0.08)', border: '1px solid rgba(103,232,249,0.15)' }}
@@ -93,27 +95,44 @@ export const Publications = () => {
                       {researchProject.classification}
                     </span>
                   </div>
-                  <p className="text-sm leading-relaxed mb-4" style={{ color: '#BDBDBD' }}>
+                  <p className={`text-sm leading-relaxed mb-3 ${researchExpanded ? "" : "line-clamp-2"}`} style={{ color: '#BDBDBD' }}>
                     {researchProject.description}
                   </p>
-                  <ul className="space-y-1.5 mb-4">
-                    {researchProject.focus.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs" style={{ color: '#8E8E8E' }}>
-                        <span className="w-1 h-1 rounded-full shrink-0 mt-1.5" style={{ background: 'rgba(103,232,249,0.6)' }} />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="flex flex-wrap gap-1.5">
-                    {researchProject.areas.map((area) => (
-                      <span
-                        key={area}
-                        className="text-[11px] px-2.5 py-1 rounded-full border"
-                        style={{ background: 'rgba(255,255,255,0.03)', color: '#8E8E8E', borderColor: 'rgba(255,255,255,0.08)' }}
-                      >
-                        {area}
-                      </span>
-                    ))}
+
+                  {researchExpanded && (
+                    <ul className="space-y-1.5 mb-4">
+                      {researchProject.focus.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs" style={{ color: '#8E8E8E' }}>
+                          <span className="w-1 h-1 rounded-full shrink-0 mt-1.5" style={{ background: 'rgba(103,232,249,0.6)' }} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="flex items-center justify-between flex-wrap gap-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {researchProject.areas.map((area) => (
+                        <span
+                          key={area}
+                          className="text-[11px] px-2.5 py-1 rounded-full border"
+                          style={{ background: 'rgba(255,255,255,0.03)', color: '#8E8E8E', borderColor: 'rgba(255,255,255,0.08)' }}
+                        >
+                          {area}
+                        </span>
+                      ))}
+                    </div>
+
+                    <button
+                      onClick={() => setResearchExpanded((v) => !v)}
+                      className="min-h-[36px] inline-flex items-center gap-1 text-xs font-medium text-cyan-300/85 hover:text-cyan-200 transition-colors"
+                    >
+                      {researchExpanded ? (
+                        <>Hide Details <ChevronUp className="w-3.5 h-3.5" /></>
+                      ) : (
+                        <>View Details <ChevronDown className="w-3.5 h-3.5" /></>
+                      )}
+                    </button>
                   </div>
                 </div>
               </div>

@@ -80,44 +80,37 @@ export const Skills = () => {
           <div className="section-divider mt-4" />
         </div>
 
-        {/* Skill category rows */}
-        <div className="max-w-4xl space-y-3">
+        {/* Five structured category cards */}
+        <div className="max-w-5xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {skillCategories.map((category, catIndex) => (
             <div
               key={catIndex}
               className={`transition-all duration-500 ${
                 animatedCategories.includes(catIndex)
-                  ? "opacity-100 translate-x-0"
-                  : catIndex % 2 === 0
-                  ? "opacity-0 -translate-x-8"
-                  : "opacity-0 translate-x-8"
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4"
               }`}
             >
               <div
-                className="group flex items-center gap-5 px-5 py-4 rounded-xl border transition-all duration-300 hover:border-white/[0.14] hover:translate-y-[-2px]"
+                className="h-full p-5 rounded-xl border transition-all duration-300 hover:border-white/[0.14]"
                 style={{
                   background: '#0F0F0F',
                   border: '1px solid rgba(255,255,255,0.07)',
                   boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
                 }}
               >
-                {/* Category label */}
-                <span
-                  className="text-xs font-semibold uppercase tracking-widest min-w-[70px] shrink-0"
-                  style={{ color: '#8E8E8E' }}
+                <h3
+                  className="text-xs font-semibold uppercase tracking-widest mb-4"
+                  style={{ color: 'rgba(103,232,249,0.8)' }}
                 >
                   {category.title}
-                </span>
+                </h3>
 
-                {/* Separator */}
-                <div className="w-px h-5 shrink-0" style={{ background: 'rgba(255,255,255,0.08)' }} />
-
-                {/* Skills */}
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {category.skills.map((skill, index) => (
                     <div
                       key={index}
-                      className="flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all duration-250 hover:border-white/[0.16] hover:bg-white/[0.04] hover:translate-y-[-1px]"
+                      className="flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all duration-200 hover:border-white/[0.16] hover:bg-white/[0.04]"
                       style={{
                         background: 'rgba(255,255,255,0.03)',
                         border: '1px solid rgba(255,255,255,0.08)',
@@ -131,7 +124,7 @@ export const Skills = () => {
                           loading="lazy"
                         />
                       )}
-                      <span className="text-xs font-medium text-white/60">{skill.name}</span>
+                      <span className="text-xs font-medium text-white/75">{skill.name}</span>
                     </div>
                   ))}
                 </div>

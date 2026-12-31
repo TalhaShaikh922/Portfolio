@@ -24,20 +24,20 @@ export const Experience = () => {
             <h3 className="text-lg font-semibold text-white">Professional Experience</h3>
           </div>
 
-          <div className="relative pl-10">
+          <div className="relative md:pl-10">
             <div
-              className="absolute left-0 top-4 bottom-0 w-px"
+              className="hidden md:block absolute left-0 top-4 bottom-0 w-px"
               style={{ background: 'rgba(255,255,255,0.07)' }}
             />
             <div
-              className="absolute left-[-5px] top-4 w-3 h-3 rounded-full"
+              className="hidden md:block absolute left-[-5px] top-4 w-3 h-3 rounded-full"
               style={{
                 background: 'rgba(103,232,249,0.7)',
                 boxShadow: '0 0 12px rgba(103,232,249,0.3)',
               }}
             />
 
-            <div className="card-premium p-8">
+            <div className="card-premium p-6 md:p-8">
               <div className="flex items-start justify-between flex-wrap gap-4 mb-4">
                 <div className="flex items-start gap-4">
                   <div
@@ -102,7 +102,7 @@ export const Experience = () => {
         </div>
 
         {/* Leadership Experience */}
-        <div className={`max-w-4xl mb-12 transition-all duration-700 delay-200 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+        <div id="leadership" className={`max-w-4xl mb-12 scroll-mt-24 transition-all duration-700 delay-200 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <div className="flex items-center gap-2 mb-6">
             <Users className="w-4 h-4" style={{ color: 'rgba(103,232,249,0.7)' }} />
             <h3 className="text-lg font-semibold text-white">Leadership Experience</h3>
@@ -159,20 +159,20 @@ export const Experience = () => {
             <h3 className="text-lg font-semibold text-white">Hackathon Participation</h3>
           </div>
 
-          <div className="relative pl-10">
+          <div className="relative md:pl-10">
             <div
-              className="absolute left-0 top-4 bottom-0 w-px"
+              className="hidden md:block absolute left-0 top-4 bottom-0 w-px"
               style={{ background: 'rgba(255,255,255,0.07)' }}
             />
             <div
-              className="absolute left-[-5px] top-4 w-3 h-3 rounded-full"
+              className="hidden md:block absolute left-[-5px] top-4 w-3 h-3 rounded-full"
               style={{
                 background: 'rgba(103,232,249,0.7)',
                 boxShadow: '0 0 12px rgba(103,232,249,0.3)',
               }}
             />
 
-            <div className="card-premium p-8">
+            <div className="card-premium p-6 md:p-8">
               <span
                 className="text-[11px] px-2.5 py-1 rounded-full mb-2 inline-block"
                 style={{ background: 'rgba(103,232,249,0.07)', color: 'rgba(103,232,249,0.8)', border: '1px solid rgba(103,232,249,0.15)' }}
