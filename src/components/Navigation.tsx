@@ -74,6 +74,7 @@ export const Navigation = () => {
         "home",
         "about",
         "skills",
+        "experience",
         "projects",
         "publications",
         "education",
@@ -96,8 +97,10 @@ export const Navigation = () => {
   }, []);
 
   const navItems = [
-    { name: "Home",     href: "#home",         id: "home" },
-    { name: "About",    href: "#about",        id: "about" },
+    { name: "Home",       href: "#home",         id: "home" },
+    { name: "About",      href: "#about",        id: "about" },
+    { name: "Skills",     href: "#skills",       id: "skills" },
+    { name: "Experience", href: "#experience",   id: "experience" },
     { name: "Skills",   href: "#skills",       id: "skills" },
     { name: "Projects", href: "#projects",     id: "projects" },
     { name: "Research", href: "#publications", id: "publications" },

@@ -92,7 +92,7 @@ export const Hero = () => {
               >
                 <img
                   src={profileImage}
-                  alt="Talha Shaikh — AI/ML Engineer and Full-Stack Developer"
+                  alt="Mohd Talha Shaikh — Computer Engineering Student | AI & ML Enthusiast | Full-Stack Developer"
                   className="w-full h-auto object-cover object-top scale-150"
                 />
                 {/* Bottom gradient fade */}
@@ -125,36 +125,43 @@ export const Hero = () => {
               }}
             >
               <h1 className="heading-xl name-gold leading-[1.05]">
-                Talha<br />Shaikh
+                Mohd Talha<br />Shaikh
               </h1>
             </div>
 
-            {/* Typewriter role */}
+            {/* Typewriter role + Professional headline */}
             <div
-              className="h-12 flex items-center"
+              className="space-y-2"
               style={{
                 opacity: 0,
                 animation: 'fade-in 0.5s ease-out 0.35s forwards',
               }}
             >
-              <p className="text-xl md:text-2xl font-medium" style={{ color: 'rgba(103,232,249,0.85)' }}>
+              <p className="text-xl md:text-2xl font-medium h-8 flex items-center" style={{ color: 'rgba(103,232,249,0.9)' }}>
                 {displayText}
-                <span className="animate-blink border-r-2 ml-0.5" style={{ borderColor: 'rgba(103,232,249,0.7)' }} />
+                <span className="animate-blink border-r-2 ml-0.5 h-6" style={{ borderColor: 'rgba(103,232,249,0.7)' }} />
+              </p>
+              <p className="text-sm md:text-base font-medium" style={{ color: '#BDBDBD' }}>
+                Computer Engineering Student | AI &amp; ML Enthusiast | Full-Stack Developer
               </p>
             </div>
 
             {/* Bio */}
-            <p
-              className="text-base md:text-lg leading-relaxed max-w-md"
+            <div
+              className="text-base md:text-lg leading-relaxed max-w-xl space-y-3"
               style={{
                 color: '#8E8E8E',
                 opacity: 0,
                 animation: 'fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards',
               }}
             >
-              Computer Science student specialising in AI/ML at Mumbai University.
-              Building intelligent solutions that bridge design and engineering.
-            </p>
+              <p>
+                I'm a final-year Computer Engineering student specialising in Artificial Intelligence and Machine Learning, with an interest in building practical software solutions and intelligent applications.
+              </p>
+              <p>
+                I work across frontend development, backend systems and AI/ML, combining technical problem-solving with a focus on creating useful, user-oriented products.
+              </p>
+            </div>
 
             {/* CTA Buttons */}
             <div
@@ -164,6 +171,14 @@ export const Hero = () => {
                 animation: 'fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards',
               }}
             >
+              <button
+                className="btn-glass"
+                style={{ color: 'rgba(103,232,249,0.95)', borderColor: 'rgba(103,232,249,0.3)', background: 'rgba(103,232,249,0.08)' }}
+                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Explore Projects
+              </button>
+
               <button
                 className="btn-glass"
                 onClick={() => window.open('https://github.com/TalhaShaikh922', '_blank')}

@@ -46,12 +46,13 @@ export const About = () => {
         >
           <div className="card-premium p-8 space-y-4">
             <p className="text-base leading-relaxed" style={{ color: '#BDBDBD' }}>
-              I'm <span className="text-white font-medium">Talha Shaikh</span>, a Computer Science student at Mumbai University specialising in{" "}
-              <span className="text-white font-medium">Artificial Intelligence & Machine Learning</span>. Currently in my 3rd year, I build AI-powered products that solve real problems — from healthcare diagnostics to academic analytics.
+              I'm a final-year Computer Engineering student specialising in AI &amp; Machine Learning at AIKTC, University of Mumbai.
             </p>
             <p className="text-base leading-relaxed" style={{ color: '#8E8E8E' }}>
-              Beyond engineering, I'm passionate about Islamic studies, creative design, and community leadership. I founded the{" "}
-              <span style={{ color: 'rgba(196,181,253,0.8)' }} className="font-medium">NeuronYX Club</span> and aim to build startups that make a meaningful difference.
+              I enjoy building practical software applications and exploring how AI can solve real-world problems. My experience spans full-stack development, machine learning and backend integration, with hands-on work across academic and personal projects.
+            </p>
+            <p className="text-base leading-relaxed" style={{ color: '#8E8E8E' }}>
+              I'm always looking to learn, collaborate and contribute to meaningful technology projects.
             </p>
           </div>
         </div>

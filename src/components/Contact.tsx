@@ -1,12 +1,13 @@
 import { useInView } from "react-intersection-observer";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 const contactInfo = [
   {
     label: "Email",
-    value: "23ai53@aiktc.ac.in",
-    href: "mailto:23ai53@aiktc.ac.in",
+    value: "ts360945@gmail.com",
+    href: "mailto:ts360945@gmail.com",
     icon: (
       <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
@@ -51,22 +52,37 @@ export const Contact = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    if (isSubmitting) return;
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       toast({ title: "Please fill in all fields", variant: "destructive" });
       return;
     }
     setIsSubmitting(true);
-    // Mailto fallback
-    const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name}`);
-    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
-    window.location.href = `mailto:23ai53@aiktc.ac.in?subject=${subject}&body=${body}`;
-    setTimeout(() => {
-      setIsSubmitting(false);
-      toast({ title: "Opening email client…", description: "Your message details have been pre-filled." });
+    try {
+      const { data, error } = await supabase.functions.invoke("contact-submit", {
+        body: {
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: "Portfolio Contact",
+          message: formData.message.trim(),
+        },
+      });
+      if (error || data?.error) {
+        throw new Error(data?.error || "Failed to submit message.");
+      }
+      toast({ title: "Message saved", description: "Thank you for reaching out. Your message has been recorded." });
       setFormData({ name: "", email: "", message: "" });
-    }, 1000);
+    } catch (err) {
+      toast({
+        title: "Submission failed",
+        description: err instanceof Error ? err.message : "Please try again or email ts360945@gmail.com.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputStyle: React.CSSProperties = {

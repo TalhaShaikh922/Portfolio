@@ -1,5 +1,4 @@
 import { useInView } from "react-intersection-observer";
-import { GraduationCap, TrendingUp } from "lucide-react";
 
 export const Education = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
@@ -7,26 +6,16 @@ export const Education = () => {
   const timeline = [
     {
       year: "2023 – 2027",
-      degree: "B.E. Computer Science & Engineering",
-      specialization: "Artificial Intelligence & Machine Learning",
-      institution: "Anjuman-I-Islam's Kalsekar Technical Campus",
-      university: "Mumbai University, India",
+      degree: "Bachelor in Engineering",
+      specialization: "Computer Engineering (Artificial Intelligence & Machine Learning)",
+      institution: "Anjuman-I-Islam Kalsekar Technical Campus (AIKTC)",
+      university: "University of Mumbai",
       status: "Final Year",
       highlights: [
-        "Specialising in AI/ML with focus on deep learning applications",
-        "Active in technical clubs and research communities",
-        "Led multiple project teams and technical workshops",
+        "Average SGPA: 8.23/10",
+        "Semester VII SGPA: 9.18/10",
       ],
     },
-  ];
-
-  const academicStrengths = [
-    { subject: "Python Programming", level: 90 },
-    { subject: "Data Structures & Algorithms", level: 85 },
-    { subject: "Database Management Systems", level: 88 },
-    { subject: "Operating Systems", level: 82 },
-    { subject: "Computer Networks", level: 80 },
-    { subject: "Machine Learning", level: 85 },
   ];
 
   return (
@@ -41,15 +30,13 @@ export const Education = () => {
         </div>
 
         {/* Timeline */}
-        <div className={`max-w-4xl mb-12 transition-all duration-700 delay-150 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+        <div className={`max-w-4xl transition-all duration-700 delay-150 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           {timeline.map((edu, index) => (
             <div key={index} className="relative pl-10">
-              {/* Timeline line */}
               <div
                 className="absolute left-0 top-4 bottom-0 w-px"
                 style={{ background: 'rgba(255,255,255,0.07)' }}
               />
-              {/* Dot */}
               <div
                 className="absolute left-[-5px] top-4 w-3 h-3 rounded-full"
                 style={{
@@ -100,36 +87,6 @@ export const Education = () => {
           ))}
         </div>
 
-        {/* Academic strengths */}
-        <div className={`max-w-4xl transition-all duration-700 delay-300 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <div className="card-premium p-8">
-            <div className="flex items-center gap-2 mb-7">
-              <TrendingUp className="w-4 h-4" style={{ color: 'rgba(103,232,249,0.7)' }} />
-              <h3 className="text-sm font-semibold text-white">Academic Strengths</h3>
-            </div>
-
-            <div className="space-y-5">
-              {academicStrengths.map((s, index) => (
-                <div key={index}>
-                  <div className="flex justify-between mb-1.5">
-                    <span className="text-sm" style={{ color: '#BDBDBD' }}>{s.subject}</span>
-                    <span className="text-xs font-medium" style={{ color: 'rgba(103,232,249,0.7)' }}>{s.level}%</span>
-                  </div>
-                  <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.05)' }}>
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: inView ? `${s.level}%` : "0%",
-                        background: 'linear-gradient(90deg, rgba(103,232,249,0.7), rgba(103,232,249,0.3))',
-                        transition: `width 1s cubic-bezier(0.16, 1, 0.3, 1) ${index * 80}ms`,
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );
